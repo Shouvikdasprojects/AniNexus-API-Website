@@ -56,7 +56,17 @@
         title="View {title} on AniNexus API"
     >
         <div class="cardAnime__cover">
-            <img src="{imageUrl}" alt="{title}" loading="lazy" />
+            <img
+                src="{imageUrl}"
+                alt="{title}"
+                loading="lazy"
+                on:error={(e) => {
+                    const fallback = `https://placehold.co/300x450/1e293b/94a3b8?text=${encodeURIComponent((title || 'AniNexus').slice(0, 22))}`;
+                    if (e.currentTarget.src !== fallback) {
+                        e.currentTarget.src = fallback;
+                    }
+                }}
+            />
             <div class="cardAnime__overlay">
                 <span class="cardAnime__format">{format || 'TV'}</span>
                 {#if parts > 1}

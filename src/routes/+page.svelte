@@ -47,7 +47,7 @@
 	const awardsStartYear = currentYear - 5;
 
 	let serverHealth = { status: "checking", uptime: 0 };
-	let totalFranchises = 1145;
+	let totalFranchises = 14545;
 	let totalManga = 106072;
 
 	onMount(async () => {
@@ -64,11 +64,12 @@
 				fetch("https://ani-nexus.onrender.com/api/v1/manga/types"),
 			]);
 			const filterJson = await filterRes.json();
-			if (filterJson?.meta?.total && filterJson.meta.total > 0) {
-				totalFranchises = filterJson.meta.total;
+			const fetchedFranchises = filterJson?.meta?.total || filterJson?.data?.total || 0;
+			if (fetchedFranchises > totalFranchises) {
+				totalFranchises = fetchedFranchises;
 			}
 			const typesJson = await typesRes.json();
-			if (typesJson?.data?.total && typesJson.data.total > 0) {
+			if (typesJson?.data?.total && typesJson.data.total > totalManga) {
 				totalManga = typesJson.data.total;
 			}
 		} catch (e) {
