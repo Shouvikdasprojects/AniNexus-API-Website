@@ -30,7 +30,8 @@ export class AniNexus {
 
   constructor(options: AniNexusOptions = {}) {
     this.baseUrl = (options.baseUrl || 'https://ani-nexus.onrender.com/api/v1').replace(/\/$/, '');
-    this.timeout = options.timeout || 10000;
+    // Default 65s timeout accommodates uncached /reviews hits (~60s cold) without aborting early.
+    this.timeout = options.timeout || 65000;
   }
 
   private async request<T = any>(endpoint: string, params: Record<string, any> = {}): Promise<ApiResponse<T>> {

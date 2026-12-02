@@ -27,7 +27,8 @@ class ResourceExpiredError(AniNexusError):
     pass
 
 class AniNexus:
-    def __init__(self, base_url: str = "https://ani-nexus.onrender.com/api/v1", timeout: int = 10):
+    def __init__(self, base_url: str = "https://ani-nexus.onrender.com/api/v1", timeout: int = 65):
+        """Initialize the AniNexus client (65s default timeout handles cold /reviews hits)."""
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
 

@@ -35,7 +35,7 @@
 
     const API_BASE = "https://ani-nexus.onrender.com";
 
-    let totalFranchises = 634;
+    let totalFranchises = 14545;
     let activeCategory = "all";
     let searchQuery = "";
     let copiedEndpoint = null;
@@ -1241,6 +1241,233 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
             status: null,
             duration: null,
             error: null
+        },
+        {
+            id: "search-suggest",
+            category: "search",
+            categoryLabel: "Search & Filter",
+            categoryIcon: IconSearch,
+            method: "GET",
+            path: "/api/v1/search/suggest",
+            title: "Instant Autocomplete Suggestions",
+            description: "Fast prefix autocomplete suggestions across anime franchises and print media.",
+            params: [
+                {
+                    name: "q",
+                    type: "query",
+                    default: "titan",
+                    options: ["titan", "frieren", "solo", "naruto", "one piece"],
+                    description: "Search prefix"
+                },
+                {
+                    name: "limit",
+                    type: "query",
+                    default: "8",
+                    options: ["5", "8", "15"],
+                    description: "Maximum suggestions"
+                }
+            ],
+            loading: false,
+            response: null,
+            status: null,
+            duration: null,
+            error: null
+        },
+        {
+            id: "manga-characters",
+            category: "manga",
+            categoryLabel: "Manga & Novels",
+            categoryIcon: IconBook,
+            method: "GET",
+            path: "/api/v1/manga/:idOrSlug/characters",
+            title: "Manga & Novel Characters",
+            description: "Fetches characters appearing in the specified manga, manhwa, or light novel.",
+            params: [
+                {
+                    name: "idOrSlug",
+                    type: "path",
+                    default: "solo-leveling",
+                    options: ["solo-leveling", "berserk", "one-piece", "chainsaw-man", "attack-on-titan"],
+                    description: "Manga Slug or ID"
+                }
+            ],
+            loading: false,
+            response: null,
+            status: null,
+            duration: null,
+            error: null
+        },
+        {
+            id: "manga-reviews",
+            category: "manga",
+            categoryLabel: "Manga & Novels",
+            categoryIcon: IconBook,
+            method: "GET",
+            path: "/api/v1/manga/:idOrSlug/reviews",
+            title: "Manga Community Reviews",
+            description: "Aggregated community reviews for a manga, manhwa, or light novel.",
+            params: [
+                {
+                    name: "idOrSlug",
+                    type: "path",
+                    default: "solo-leveling",
+                    options: ["solo-leveling", "berserk", "one-piece", "chainsaw-man"],
+                    description: "Manga Slug or ID"
+                },
+                {
+                    name: "page",
+                    type: "query",
+                    default: "1",
+                    options: ["1", "2"],
+                    description: "Page number"
+                }
+            ],
+            loading: false,
+            response: null,
+            status: null,
+            duration: null,
+            error: null
+        },
+        {
+            id: "manga-recommendations",
+            category: "manga",
+            categoryLabel: "Manga & Novels",
+            categoryIcon: IconBook,
+            method: "GET",
+            path: "/api/v1/manga/:idOrSlug/recommendations",
+            title: "Similar Manga Recommendations",
+            description: "Returns similar manga, manhwa, and light novel recommendations.",
+            params: [
+                {
+                    name: "idOrSlug",
+                    type: "path",
+                    default: "solo-leveling",
+                    options: ["solo-leveling", "berserk", "one-piece", "chainsaw-man"],
+                    description: "Manga Slug or ID"
+                }
+            ],
+            loading: false,
+            response: null,
+            status: null,
+            duration: null,
+            error: null
+        },
+        {
+            id: "series-reviews",
+            category: "franchises",
+            categoryLabel: "Master Franchises",
+            categoryIcon: IconBuildingArch,
+            method: "GET",
+            path: "/api/v1/series/:slug/reviews",
+            title: "Series Community Reviews",
+            description: "Aggregated community reviews for an anime master franchise.",
+            params: [
+                {
+                    name: "slug",
+                    type: "path",
+                    default: "attack-on-titan",
+                    options: ["attack-on-titan", "frieren-beyond-journeys-end", "solo-leveling", "steins-gate"],
+                    description: "Franchise slug"
+                },
+                {
+                    name: "page",
+                    type: "query",
+                    default: "1",
+                    options: ["1", "2"],
+                    description: "Page number"
+                }
+            ],
+            loading: false,
+            response: null,
+            status: null,
+            duration: null,
+            error: null
+        },
+        {
+            id: "series-recommendations",
+            category: "franchises",
+            categoryLabel: "Master Franchises",
+            categoryIcon: IconBuildingArch,
+            method: "GET",
+            path: "/api/v1/series/:slug/recommendations",
+            title: "Similar Anime Recommendations",
+            description: "Returns similar anime franchise recommendations.",
+            params: [
+                {
+                    name: "slug",
+                    type: "path",
+                    default: "attack-on-titan",
+                    options: ["attack-on-titan", "frieren-beyond-journeys-end", "solo-leveling", "steins-gate"],
+                    description: "Franchise slug"
+                }
+            ],
+            loading: false,
+            response: null,
+            status: null,
+            duration: null,
+            error: null
+        },
+        {
+            id: "studios-list",
+            category: "studios",
+            categoryLabel: "Studios",
+            categoryIcon: IconBuildingArch,
+            method: "GET",
+            path: "/api/v1/studios",
+            title: "List Animation Studios",
+            description: "Paginated directory of animation studios with series counts.",
+            params: [
+                {
+                    name: "limit",
+                    type: "query",
+                    default: "25",
+                    options: ["10", "25", "50"],
+                    description: "Studios per page"
+                },
+                {
+                    name: "page",
+                    type: "query",
+                    default: "1",
+                    options: ["1", "2"],
+                    description: "Page number"
+                }
+            ],
+            loading: false,
+            response: null,
+            status: null,
+            duration: null,
+            error: null
+        },
+        {
+            id: "studio-details",
+            category: "studios",
+            categoryLabel: "Studios",
+            categoryIcon: IconBuildingArch,
+            method: "GET",
+            path: "/api/v1/studios/:slug",
+            title: "Studio Profile & Filmography",
+            description: "Fetches studio metadata and paginated anime productions.",
+            params: [
+                {
+                    name: "slug",
+                    type: "path",
+                    default: "mappa",
+                    options: ["mappa", "madhouse", "ufotable", "kyoto-animation", "wit-studio", "a-1-pictures"],
+                    description: "Studio slug"
+                },
+                {
+                    name: "limit",
+                    type: "query",
+                    default: "24",
+                    options: ["12", "24", "50"],
+                    description: "Productions per page"
+                }
+            ],
+            loading: false,
+            response: null,
+            status: null,
+            duration: null,
+            error: null
         }
     ];
 
@@ -1262,6 +1489,7 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
         { id: "seasons", label: "Seasonal Hub", icon: IconCalendarEvent },
         { id: "awards", label: "Anime Awards", icon: IconTrophy },
         { id: "franchises", label: "Master Franchises", icon: IconBuildingArch },
+        { id: "studios", label: "Studios", icon: IconBuildingArch },
         { id: "manga", label: "Manga & Novels", icon: IconBook },
         { id: "characters-staff", label: "Characters & Staff", icon: IconMicrophone },
         { id: "search", label: "Search & Filter", icon: IconSearch },
@@ -1407,10 +1635,8 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
             .then(res => res.ok ? res.json() : null)
             .then(resJson => {
                 const liveCount = resJson?.data?.total || resJson?.meta?.total || resJson?.total;
-                if (liveCount && liveCount >= 634) {
+                if (liveCount && liveCount > totalFranchises) {
                     totalFranchises = liveCount;
-                } else {
-                    totalFranchises = 634;
                 }
             })
             .catch(() => {});
