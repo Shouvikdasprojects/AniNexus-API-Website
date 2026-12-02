@@ -616,7 +616,7 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
                     type: "path",
                     default: "attack-on-titan",
                     options: ["attack-on-titan", "solo-leveling", "jujutsu-kaisen", "frieren-beyond-journeys-end", "demon-slayer-kimetsu-no-yaiba", "one-punch-man", "my-hero-academia", "hunter-x-hunter-2011", "steins-gate", "chainsaw-man"],
-                    description: "Curated franchise slug identifier (1960s–Present+)"
+                    description: "Curated franchise slug identifier (1917–Present+)"
                 }
             ],
             loading: false,
@@ -1048,7 +1048,7 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
             method: "GET",
             path: "/api/v1/manga",
             title: "Manga, Manhwa & Novels Omni Directory",
-            description: "Omni-search and multi-filter across 21,600+ Manga, Korean Manhwa, Chinese Manhua, and Light Novels with dual consensus scores and reading directions.",
+            description: "Omni-search and multi-filter across 106,072+ Manga, Korean Manhwa, Chinese Manhua, and Light Novels with dual consensus scores and reading directions.",
             params: [
                 {
                     name: "q",
@@ -1423,7 +1423,7 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
 
 <svelte:head>
     <title>AniNexus REST API Documentation — v1 Reference & Interactive Playground</title>
-    <meta name="description" content="Explore and test all 28 AniNexus REST endpoints live: Top Anime, Seasonal Hub, Industry Anime Awards, Master Franchises, Universal Characters & Staff Encyclopedia, Verified Dubs, and Multi-Score Engine.">
+    <meta name="description" content="Explore and test all 43+ AniNexus REST endpoints live: Top Anime, Seasonal Hub, Industry Anime Awards, Master Franchises, Manga & Novels, Studios, Universal Characters & Staff Encyclopedia, Verified Dubs, and Multi-Score Engine.">
 </svelte:head>
 
 <Nav />
@@ -1436,14 +1436,14 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
                 <a href="/">Home</a>
                 <span>/</span>
                 <span class="active">REST API Documentation</span>
-                <a href="https://github.com/Shouvikdasprojects/AniNexus-API-Website/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                    <Chip size="small" type="outline">REST v1.0.0 Stable ↗</Chip>
+                <a href="https://github.com/Shouvikdasprojects/AniNexus-API-Website/releases" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+                    <Chip size="small" type="outline">REST v1.1.0 Stable ↗</Chip>
                 </a>
             </div>
             <h1>AniNexus <span>REST API Reference</span></h1>
             <p>
                 A high-performance <strong>REST API (v1)</strong> serving <strong>{totalFranchises}+ curated Master Franchises (1917–{currentYear}+)</strong>, 
-                <strong>21,600+ Manga, Manhwa & Light Novels</strong>, 5-year rolling anime awards, 100% verified audio dub tracks (Hindi & English), and dual community consensus scores with zero token authorization required.
+                <strong>106,072+ Manga, Manhwa & Light Novels</strong>, 5-year rolling anime awards, 100% verified audio dub tracks (Hindi & English), and dual community consensus scores with zero token authorization required.
             </p>
 
             <div class="roadmapNotice">
@@ -1460,7 +1460,7 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
                     <span>⚡ RESTful JSON</span>
                 </div>
                 <div class="heroPill">
-                    <span>📚 21,600+ Manga & Manhwa</span>
+                    <span>📚 106,072+ Manga & Manhwa</span>
                 </div>
                 <div class="heroPill">
                     <span>🔓 No API Key Required</span>
@@ -1471,8 +1471,8 @@ Future<Map<String, List<AiringEpisode>>> getWeeklySchedule() async {
                 <div class="heroPill">
                     <span>⚡ Rate Limit: 90 req / min</span>
                 </div>
-                <a href="https://github.com/Shouvikdasprojects/AniNexus-API-Website/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="heroPill heroLink heroLink--gold">
-                    <span>🏷️ v1.0.0 Release Notes</span>
+                <a href="https://github.com/Shouvikdasprojects/AniNexus-API-Website/releases" target="_blank" rel="noopener noreferrer" class="heroPill heroLink heroLink--gold">
+                    <span>🏷️ v1.1.0 Release Notes</span>
                 </a>
                 <a href="/openapi.json" target="_blank" rel="noopener noreferrer" class="heroPill heroLink">
                     <span>📜 OpenAPI 3.1</span>

@@ -24,6 +24,7 @@
 {#if url && url !== 'null'}
 <a href="{url}"
    target={urlTarget}
+   rel={urlTarget === '_blank' ? 'noopener noreferrer' : null}
    title={title || null}
    class="button button--type-{type} button--size-{size}"
    on:click={onClick}

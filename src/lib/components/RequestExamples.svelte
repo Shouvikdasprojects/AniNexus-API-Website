@@ -2,7 +2,7 @@
 import Typewriter from "svelte-typewriter";
 import Chip from "./Chip.svelte";
 import AnimeCard from "./AnimeCard.svelte";
-import {onMount} from "svelte";
+import {onMount, onDestroy} from "svelte";
 import ui from "../helpers/ui.js";
 import {fly} from "svelte/transition";
 
@@ -38,6 +38,13 @@ function scrollCardsDown() {
 onMount(() => {
     // Initial fetch on mount
     fetchData();
+});
+
+onDestroy(() => {
+    if (requestInterval) {
+        clearInterval(requestInterval);
+        requestInterval = null;
+    }
 });
 
 async function fetchData() {

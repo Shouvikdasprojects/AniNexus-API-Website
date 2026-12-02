@@ -30,14 +30,14 @@ export default {
             highlight: true,
             onVersion: 1,
             label: "Master Franchise Vault",
-            description: `634+ curated franchises (1960s–${currentYear}+) with consolidated multi-season timelines, movies, and specials.`
+            description: `14,545+ curated franchises (1917–${currentYear}+) with consolidated multi-season timelines, movies, and specials.`
         },
         {
             icon: IconBook,
             highlight: true,
             onVersion: 1,
-            label: "21,600+ Reading Vault",
-            description: "21,600+ Manga, Korean Manhwa, Chinese Manhua, and Light Novels with cross-adaptation anime timelines and dual scores."
+            label: "106,072+ Reading Vault",
+            description: "106,072+ Manga, Korean Manhwa, Chinese Manhua, and Light Novels with cross-adaptation anime timelines and dual scores."
         },
         {
             icon: IconLanguage,

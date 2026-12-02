@@ -17,7 +17,7 @@
 
 ## Core Distinguishing Features
 
-1. **Franchise-First Unified Timelines:** Unlike standard APIs that fragment every season into disjointed entries, AniNexus links all parts (seasons, movies, OVAs, specials) of 634+ master franchises into chronological watch-order timelines.
+1. **Franchise-First Unified Timelines:** Unlike standard APIs that fragment every season into disjointed entries, AniNexus links all parts (seasons, movies, OVAs, specials) of 14,545+ master franchises (1917–2026+) into chronological watch-order timelines.
 2. **Dual-Score Consensus Engine:** Blends dual global community rating scales into a balanced, verified consensus score.
 3. **Multilingual Dub Matrix:** Directly provides verification flags for localized dubs including Hindi (`hasHindiDub`), English (`hasEnglishDub`), Bengali, Tamil, Telugu, and Japanese.
 4. **5-Year Rolling Awards Retention:** Curates official Industry Anime Awards from 2021 to 2026. Queries for years older than 5 years (e.g. 2020) strictly return HTTP 410 Gone per automated data retention policy.
@@ -90,6 +90,12 @@
   - Path Params:
     - `slug` (string)
   - Example: `curl -s https://ani-nexus.onrender.com/api/v1/series/attack-on-titan/episodes`
+- **`GET /api/v1/series/:slug/reviews`**
+  - Description: Aggregated community reviews for a master franchise.
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/series/attack-on-titan/reviews`
+- **`GET /api/v1/series/:slug/recommendations`**
+  - Description: Similar anime franchise recommendations.
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/series/attack-on-titan/recommendations`
 - **`GET /api/v1/anime/:idOrSlug`**
   - Description: Single season or film metadata by standard Anime ID or slug.
   - Path Params:
@@ -108,6 +114,11 @@
     - `q` (string, required): Search query (e.g. `titan`, `solo`, `frieren`)
     - `limit` (number, optional, default: `10`)
   - Example: `curl -s "https://ani-nexus.onrender.com/api/v1/search?q=titan"`
+- **`GET /api/v1/search/suggest`**
+  - Description: Fast autocomplete suggestions across anime and print media.
+  - Query Params:
+    - `q` (string, required): Search prefix (e.g. `titan`)
+  - Example: `curl -s "https://ani-nexus.onrender.com/api/v1/search/suggest?q=titan"`
 - **`GET /api/v1/filter`**
   - Description: Multi-criteria filter across genres, format, and broadcast year.
   - Query Params:
@@ -148,7 +159,7 @@
   - Path Params: `idOrSlug` (string or number, e.g. `40882` or `eren-yeager`)
   - Example: `curl -s https://ani-nexus.onrender.com/api/v1/characters/eren-yeager`
 - **`GET /api/v1/characters/search`**
-  - Description: Typo-tolerant search across 3,553+ characters.
+  - Description: Typo-tolerant search across 181,387+ characters.
   - Query Params: `q` (string, required)
   - Example: `curl -s "https://ani-nexus.onrender.com/api/v1/characters/search?q=eren"`
 - **`GET /api/v1/staff/:idOrSlug`**
@@ -156,7 +167,7 @@
   - Path Params: `idOrSlug` (string or number, e.g. `95732`)
   - Example: `curl -s https://ani-nexus.onrender.com/api/v1/staff/95732`
 - **`GET /api/v1/staff/search`**
-  - Description: Search across 2,172+ industry creators and seiyuu.
+  - Description: Search across 180,929+ industry creators and seiyuu.
   - Query Params: `q` (string, required)
   - Example: `curl -s "https://ani-nexus.onrender.com/api/v1/staff/search?q=sawano"`
 - **`GET /api/v1/series/:slug/characters`**
@@ -165,6 +176,40 @@
 - **`GET /api/v1/series/:slug/staff`**
   - Description: Animation studios and key production staff for a master franchise.
   - Example: `curl -s https://ani-nexus.onrender.com/api/v1/series/attack-on-titan/staff`
+
+### 9. Animation Studios
+- **`GET /api/v1/studios`**
+  - Description: Paginated list of animation studios with series counts.
+  - Example: `curl -s "https://ani-nexus.onrender.com/api/v1/studios?limit=25"`
+- **`GET /api/v1/studios/:slug`**
+  - Description: Studio profile and paginated anime filmography.
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/studios/madhouse"`
+
+### 10. Print Media Vault (106,072+ Manga, Manhwa, Manhua & Light Novels)
+- **`GET /api/v1/manga`**
+  - Description: Paginated reading catalog with SFW default (`?isAdult=true` for 18+).
+  - Example: `curl -s "https://ani-nexus.onrender.com/api/v1/manga?limit=20"`
+- **`GET /api/v1/manga/types`**
+  - Description: Counts across all print categories (MANGA, MANHWA, MANHUA, LIGHT_NOVEL, WEB_NOVEL, ONE_SHOT).
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/manga/types`
+- **`GET /api/v1/manga/search`**
+  - Description: Search across 106,072+ manga, webtoons, and light novels.
+  - Example: `curl -s "https://ani-nexus.onrender.com/api/v1/manga/search?q=solo+leveling"`
+- **`GET /api/v1/manga/:idOrSlug`**
+  - Description: Full manga/novel dossier including cross-adaptation anime links.
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/manga/solo-leveling`
+- **`GET /api/v1/manga/:idOrSlug/characters`**
+  - Description: Characters appearing in the manga or novel.
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/manga/solo-leveling/characters`
+- **`GET /api/v1/manga/:idOrSlug/chapters`**
+  - Description: Live chapter feed and official legal reading sources.
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/manga/solo-leveling/chapters`
+- **`GET /api/v1/manga/:idOrSlug/reviews`**
+  - Description: Community reviews for the manga or novel.
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/manga/solo-leveling/reviews`
+- **`GET /api/v1/manga/:idOrSlug/recommendations`**
+  - Description: Similar manga and light novel recommendations.
+  - Example: `curl -s https://ani-nexus.onrender.com/api/v1/manga/solo-leveling/recommendations`
 
 ---
 

@@ -69,8 +69,11 @@
 				totalFranchises = fetchedFranchises;
 			}
 			const typesJson = await typesRes.json();
-			if (typesJson?.data?.total && typesJson.data.total > totalManga) {
-				totalManga = typesJson.data.total;
+			const mangaTotal = Array.isArray(typesJson?.data)
+				? typesJson.data.reduce((sum, item) => sum + (Number(item?.count) || 0), 0)
+				: (typesJson?.data?.total || 0);
+			if (mangaTotal > totalManga) {
+				totalManga = mangaTotal;
 			}
 		} catch (e) {
 			// keep initial fallback counts
@@ -81,7 +84,7 @@
 <svelte:head>
 	<title>AniNexus API — The Legal Anime Intelligence & Master Franchise Platform</title>
 	<meta name="google-site-verification" content="eV-a5nS42eCtPVcFxOdU3Ko6DNbOLSbCPH-pEQvrtYI" />
-	<meta name="description" content="AniNexus is the official, high-speed Anime Intelligence & Master Franchise API. {totalFranchises}+ Master Franchises (1960s–{currentYear}+), verified dubs, dual scores, and rolling anime awards.">
+	<meta name="description" content="AniNexus is the official, high-speed Anime Intelligence & Master Franchise API. {totalFranchises.toLocaleString()}+ Master Franchises (1917–{currentYear}+), verified dubs, dual scores, and rolling anime awards.">
 	<meta name="keywords" content="aninexus, anime api, anime master franchise, verified hindi dub, dual scores, anime awards, franchise api">
 	<meta property="og:image" content="https://aninexus-api-website.pages.dev/og-banner.png" />
 	<meta name="twitter:image" content="https://aninexus-api-website.pages.dev/og-banner.png" />
@@ -94,8 +97,8 @@
 		<div class="left">
 			<InlineBanner
 				type="patreon"
-				url="https://github.com/Shouvikdasprojects/AniNexus-API-Website/releases/tag/v1.0.0"
-			>🚀 Official v1.1.0 Stable Release • 45+ Endpoints, {totalManga.toLocaleString()}+ Manga & Novels, {totalFranchises.toLocaleString()}+ Franchises, OpenAPI 3.1 & SDKs</InlineBanner>
+				url="https://github.com/Shouvikdasprojects/AniNexus-API-Website/releases"
+			>🚀 Official v1.1.0 Stable Release • 43+ Endpoints, {totalManga.toLocaleString()}+ Manga & Novels, {totalFranchises.toLocaleString()}+ Franchises, OpenAPI 3.1 & SDKs</InlineBanner>
 
 			<div class="type--group-heading-and-content">
 				<h1>AniNexus API</h1>
@@ -248,7 +251,7 @@
 				<div class="overlay">
 					<div class="type--group-heading-and-content">
 						<h2>⚡ Engineered for Modern Anime Apps</h2>
-						<p>AniNexus was engineered from the ground up to serve as the unified anime intelligence layer for modern anime platforms. Ingesting over {totalFranchises} Master Franchises spanning from golden-age classics to future modern releases (1960s–{currentYear}+), it eliminates fragmented season entries and delivers 100% verified dub information.<br><br> Explore our interactive documentation or integrate it directly into your apps today!</p>
+						<p>AniNexus was engineered from the ground up to serve as the unified anime intelligence layer for modern anime platforms. Ingesting over {totalFranchises.toLocaleString()} Master Franchises spanning from golden-age classics to future modern releases (1917–{currentYear}+), it eliminates fragmented season entries and delivers 100% verified dub information.<br><br> Explore our interactive documentation or integrate it directly into your apps today!</p>
 					</div>
 
 					<ButtonGroup>
@@ -327,7 +330,7 @@
 				<div class="cardDiagramInfo">
 					<div class="cardDiagramInfo__meta">
 						<div class="type--group-heading-and-subheading">
-							<h6 class="cardDiagramInfo__title">AniNexus Gateway <Chip type="outline" size="xsmall">v1.0.0</Chip></h6>
+							<h6 class="cardDiagramInfo__title">AniNexus Gateway <Chip type="outline" size="xsmall">v1.1.0</Chip></h6>
 							<p class="cardDiagramInfo__subtitle">— High-Performance REST Gateway</p>
 						</div>
 

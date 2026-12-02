@@ -134,7 +134,7 @@ class AniNexus:
 
     # --- Manga, Manhwa & Light Novels (Vault 2) ---
     def get_manga_list(self, format: Optional[str] = None, genre: Optional[str] = None, sort: str = "popular", page: int = 1, limit: int = 20) -> Dict[str, Any]:
-        """Query 21,600+ manga, Korean manhwa, Chinese manhua, and light novels."""
+        """Query 106,072+ manga, Korean manhwa, Chinese manhua, and light novels."""
         return self._request("/manga", {"format": format, "genre": genre, "sort": sort, "page": page, "limit": limit})
 
     def get_manga_top(self, type: str = "popular", limit: int = 20) -> Dict[str, Any]:

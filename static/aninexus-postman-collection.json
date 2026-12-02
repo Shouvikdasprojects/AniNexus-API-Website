@@ -717,6 +717,267 @@
           }
         }
       ]
+    },
+    {
+      "name": "Studios & Reviews",
+      "item": [
+        {
+          "name": "Search Suggest",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/suggest?q=titan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search",
+                "suggest"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Studios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/studios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "studios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Studio Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/studios/mappa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "studios",
+                "mappa"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Series Reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/series/attack-on-titan/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "series",
+                "attack-on-titan",
+                "reviews"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Series Recommendations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/series/attack-on-titan/recommendations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "series",
+                "attack-on-titan",
+                "recommendations"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Print Media (Manga & Novels)",
+      "item": [
+        {
+          "name": "Manga Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/manga?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "manga"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Manga Types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/manga/types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "manga",
+                "types"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Manga Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/manga/search?q=solo+leveling",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "manga",
+                "search"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Manga Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/manga/solo-leveling",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "manga",
+                "solo-leveling"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Manga Characters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/manga/solo-leveling/characters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "manga",
+                "solo-leveling",
+                "characters"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Manga Chapters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/manga/solo-leveling/chapters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "manga",
+                "solo-leveling",
+                "chapters"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Manga Reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/manga/solo-leveling/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "manga",
+                "solo-leveling",
+                "reviews"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Manga Recommendations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/manga/solo-leveling/recommendations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "manga",
+                "solo-leveling",
+                "recommendations"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }
